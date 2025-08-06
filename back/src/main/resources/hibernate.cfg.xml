@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <!-- Configuración de la base de datos -->
+        <!-- Para Oracle (base de datos hosteada) -->
+        <property name="hibernate.connection.driver_class">oracle.jdbc.driver.OracleDriver</property>
+        <property name="hibernate.connection.url">jdbc:oracle:thin:@34.72.15.145:1521:XE</property>
+        <property name="hibernate.connection.username">admin</property>
+        <property name="hibernate.connection.password">123</property>
+        
+        <!-- Para desarrollo con H2 (comentado) -->
+        <!--
+        <property name="hibernate.connection.driver_class">org.h2.Driver</property>
+        <property name="hibernate.connection.url">jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE</property>
+        <property name="hibernate.connection.username">admin</property>
+        <property name="hibernate.connection.password">123</property>
+        -->
+        
+        <!-- Configuración de Hibernate -->
+        <property name="hibernate.dialect">org.hibernate.dialect.Oracle12cDialect</property>
+        <!-- Para H2 usar: org.hibernate.dialect.H2Dialect -->
+        
+        <!-- Configuración de logging -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+        
+        <!-- Configuración de la base de datos -->
+        <property name="hibernate.hbm2ddl.auto">create-drop</property>
+        <!-- Opciones: create-drop, create, update, validate, none -->
+        
+        <!-- Configuración de conexiones -->
+        <property name="hibernate.connection.pool_size">10</property>
+        
+    </session-factory>
+</hibernate-configuration> 
